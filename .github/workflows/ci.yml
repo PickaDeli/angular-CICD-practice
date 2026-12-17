@@ -41,7 +41,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_PAT }}
+          password: ${{ secrets.CICD_PRACTICE }}
 
       - name: Build and push container image to registry
         uses: docker/build-push-action@v4
