@@ -8,7 +8,7 @@ on:
 
 env:
   AZURE_WEBAPP_NAME: Angular-example
-  IMAGE_NAME: pickadeli/angular-example
+  IMAGE_NAME: pickadeli/angular-cicd-practise
 
 permissions:
   contents: 'read'
@@ -71,14 +71,14 @@ jobs:
       - name: Run tests
         run: npm test --if-present
 
-  deploy:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - name: Deploy to Azure Web App
-        id: deploy-to-webapp
-        uses: azure/webapps-deploy@v2
-        with:
-          app-name: ${{ env.AZURE_WEBAPP_NAME }}
-          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-          images: 'ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}'
+  #deploy:
+    #runs-on: ubuntu-latest
+    #needs: test
+    #steps:
+      #- name: Deploy to Azure Web App
+      #  id: deploy-to-webapp
+      #  uses: azure/webapps-deploy@v2
+      #   with:
+      #   app-name: ${{ env.AZURE_WEBAPP_NAME }}
+      #   publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+      #   images: 'ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}'
