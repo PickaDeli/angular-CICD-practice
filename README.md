@@ -1,6 +1,7 @@
 # AngularExample
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.8.
+This was created to practice CI/CD-pipeline and publishing to Azure.
 
 ## Development server
 
