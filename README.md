@@ -1,28 +1,75 @@
-# AngularExample
+<h1>Angular CI/CD Practice</h1>
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.8.
-This was created to practice CI/CD-pipeline and publishing to Azure.
+A training project for practicing a CI/CD pipeline with GitHub Actions. The application itself is a basic Angular app (generated with Angular CLI 18.2.8). The focus of the project is the automation around it: checking, testing and packaging the app into a Docker image on every change.
 
-## Development server
+## What the pipeline does
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+The workflow is defined in [`.github/workflows`](.github/workflows) and runs on every push and pull request to `main`.
 
-## Code scaffolding
+1. **Test job**
+   - Checks out the code and sets up Node.js 20
+   - Installs dependencies with `npm ci`
+   - Runs linting (ESLint) when a lint script is configured
+   - Installs the browser needed for testing and runs the unit tests
+2. **Build job** (runs only if the tests pass)
+   - Sets up Docker Buildx
+   - Builds the container image from the `Dockerfile` (the app is served with nginx)
+   - On pushes to `main`, logs in to GitHub Container Registry (`ghcr.io`) and pushes the image tagged with the commit SHA and `latest`
+   - On pull requests the image is built but not pushed
+3. **Deploy job** (disabled)
+   - Deployment to Azure Web App was practiced using a student Azure subscription that has since expired
+   - The deploy job is kept in the workflow file as a commented-out block to document the practice
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Tech stack
 
-## Build
+- Angular 18 / TypeScript
+- Karma for unit tests
+- ESLint and Prettier for code quality and formatting
+- Docker and nginx for packaging and serving the app
+- GitHub Actions for CI/CD
+- GitHub Container Registry for storing the image
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Running locally
 
-## Running unit tests
+Install dependencies:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm ci
+```
 
-## Running end-to-end tests
+Start the development server and open `http://localhost:4200/`:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+ng serve
+```
 
-## Further help
+Run the unit tests:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+ng test
+```
+
+Build the project (output goes to `dist/`):
+
+```bash
+ng build
+```
+
+## Running with Docker
+
+Build the image:
+
+```bash
+docker build -t angular-cicd-practice .
+```
+
+Run the container and open `http://localhost:8080/`:
+
+```bash
+docker run -p 8080:80 angular-cicd-practice
+```
+
+## Notes
+
+- The workflow logs in to GitHub Container Registry using the built-in `GITHUB_TOKEN`, so no personal access token needs to be stored for this step. If a personal access token is used instead, it is stored as a repository secret and never committed to the code.
+- This is a learning project, not a production application.
